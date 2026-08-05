@@ -14,6 +14,7 @@ An app-specific marker/config **entity type** in mvox-app that is **not** canoni
 ## Consequences
 - **The PO (Gama) is the sign-off authority** for mvox-app extension types; the remote team seeds directly on that sign-off. Concretely: new app-local types route to the PO, not through `entu/research`. (This first instance was ruled directly by Mihkel, who sits above the PO; the standing precedent routes future such types to PO sign-off.)
 - **First instance:** the `mvox_collective` marker type — see [Collective marker db-filter](Decision-collective-marker-db-filter).
+- **Operational boundary** (what needs the PO nod vs what is pre-authorized on the dev/test collective) is stated on [polyphony — the dev/test collective](Decision-polyphony-dev-test-collective): routine synthetic-data ops are pre-authorized; genuine schema-shape changes (new types, new sharing model) take a quick PO nod.
 - **[process — positive instance]** the data manager (Pérotin) held-and-escalated rather than treating run-authorization as type-creation authorization — the type-creation-is-a-PO-decision boundary working as designed. Retro input.
 
 ## Provenance

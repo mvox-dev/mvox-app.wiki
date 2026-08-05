@@ -17,3 +17,4 @@
 
 10. [Collective marker db-filter](Decision-collective-marker-db-filter)
 11. [App-extension type governance](Decision-app-extension-type-governance)
+12. [polyphony — dev/test collective](Decision-polyphony-dev-test-collective)

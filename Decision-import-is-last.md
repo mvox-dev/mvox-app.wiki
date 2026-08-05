@@ -13,7 +13,7 @@ The visibility model is a design decision to settle **before** any live data exi
 ## Consequences
 - There is **no live PII** in the new system during the build.
 - The [walking-skeleton slice](Decision-slice-gated-steering) reads a **cloned test db**, not real Crede data.
-- **Confirmed 2026-08-05 (Mihkel):** the `polyphony` db the slice reads holds **synthetic** data, not real member PII — so live testing against it carries no PII exposure, consistent with import-is-last. _Radar (not our action): mvox-dev's `architecture-decisions.md` still carries a stale "116 real members / 6 real choirs" line — their doc to correct._
+- **Confirmed 2026-08-05 (Mihkel):** the `polyphony` db the slice reads holds **synthetic** data, not real member PII — live testing against it carries no PII exposure. `polyphony` is the standing dev/test collective — see [polyphony — the dev/test collective](Decision-polyphony-dev-test-collective). _(The stale "116 real members / 6 real choirs" line in mvox-dev's internal `architecture-decisions.md` was superseded in place on their side per their 2026-08-05 declaration; radar closed.)_
 
 ## Provenance
 Mihkel, 2026-08-05 (via Palestrina's channel; confirmed by Henry).
