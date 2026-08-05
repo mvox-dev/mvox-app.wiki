@@ -1,8 +1,8 @@
 # Single-collective product
 
-**Status:** Accepted · 2026-08-05
-**Deciders:** Mihkel (product authority) · relayed via Henry · PO Gama
-**Supersedes:** the multi-org `mvox_v4e_web` product direction (paused; that repo becomes the harvest source)
+**Status:** Accepted · 2026-08-05  
+**Deciders:** Mihkel (product authority) · relayed via Henry · PO Gama  
+**Supersedes:** the multi-org `mvox_v4e_web` product direction (paused; that repo becomes the harvest source)  
 **Labels:** [accepted]
 
 ## Decision
