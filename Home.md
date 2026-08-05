@@ -13,6 +13,10 @@ On disagreement: the wiki wins for *decisions*, `docs/` wins for *mechanics*.
 ## Reading a decision
 Each page carries **Status** (Accepted / Superseded-by <page>), a **date**, **deciders**, and **labels**. Confidence tags — **[verified]** (source-checked), **[unverified]**, **[speculative]** — mark how solid each claim is.
 
+**Metadata form — ruled by Mihkel 2026-08-06: bullet list.** Write the metadata block as `- **Status:** …` bullets, as every page does. This is settled; do not re-decide it per page.
+
+The alternative was trailing-double-space line breaks, which render a tighter front-matter-style block and look better. They were **rejected because the failure mode is silent**: the trailing spaces are invisible, editors and formatters strip them by default, and once stripped the block collapses into a run-on paragraph that nobody notices until they read a rendered page. The GitHub wiki renderer collapses single newlines, so some form of explicit break is required either way — bullets are the one that cannot break without showing it. Recorded here so the question does not resurface.
+
 ## Founding decisions — 2026-08-05
 1. [Single-collective product](Decision-single-collective-product)
 2. [Per-collective Entu & domain visibility](Decision-per-collective-Entu-and-domain-visibility)
