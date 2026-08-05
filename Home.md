@@ -24,4 +24,7 @@ Each page carries **Status** (Accepted / Superseded-by <page>), a **date**, **de
 8. [Stack & deployment architecture](Decision-stack-and-deployment-architecture)
 9. [Slice-gated steering](Decision-slice-gated-steering)
 
+## Slice-1 refinements — 2026-08-05
+10. [Collective marker — filtering token accounts to real collectives](Decision-collective-marker-db-filter)
+
 _Record owner: PO (Gama). Product authority: Mihkel._

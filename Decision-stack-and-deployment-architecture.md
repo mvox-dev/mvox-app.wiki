@@ -3,6 +3,7 @@
 - **Status:** Accepted · 2026-08-05
 - **Deciders:** Mihkel (ratified the packet) · mvox-dev (recommended, source-verified) · PO Gama (endorsed)
 - **Labels:** [accepted] · CF pipeline specifics [unverified] (confirm at wiring)
+- **Refined by:** [Collective marker filter](Decision-collective-marker-db-filter) — the runtime 0/1/many db-selection count is taken over marker-filtered collectives, not the raw `accounts` map (a live token can span unrelated Entu dbs).
 
 ## Decision
 Three, ratified together:

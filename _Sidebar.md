@@ -12,3 +12,7 @@
 7. [Fresh repo mvox-app](Decision-fresh-repo-mvox-app)
 8. [Stack & deployment](Decision-stack-and-deployment-architecture)
 9. [Slice-gated steering](Decision-slice-gated-steering)
+
+**Slice-1 refinements**
+
+10. [Collective marker db-filter](Decision-collective-marker-db-filter)
