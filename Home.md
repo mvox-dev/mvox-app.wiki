@@ -26,5 +26,6 @@ Each page carries **Status** (Accepted / Superseded-by <page>), a **date**, **de
 
 ## Slice-1 refinements — 2026-08-05
 10. [Collective marker — filtering token accounts to real collectives](Decision-collective-marker-db-filter)
+11. [App-extension types vs canonical v4E — governance](Decision-app-extension-type-governance)
 
 _Record owner: PO (Gama). Product authority: Mihkel._

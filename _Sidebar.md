@@ -16,3 +16,4 @@
 **Slice-1 refinements**
 
 10. [Collective marker db-filter](Decision-collective-marker-db-filter)
+11. [App-extension type governance](Decision-app-extension-type-governance)

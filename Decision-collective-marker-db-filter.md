@@ -2,7 +2,7 @@
 
 - **Status:** Accepted · 2026-08-05
 - **Deciders:** Mihkel (this session, first-hand via mvox-dev channel; Henry cross-confirming on the operator side — standing unless corrected) · mvox-dev (surfaced from the live gate) · PO Gama (recorded)
-- **Labels:** [accepted] · marker concrete form [unverified] (mvox-dev to resolve in T4)
+- **Labels:** [accepted] · marker concrete form [decided 2026-08-05 → `mvox_collective` type]
 
 ## Finding (from the live OAuth gate)
 The first real Google login on mvox.eu returned a token whose `accounts` map spans **five Entu dbs**: `esmuuseum`, `piletilevi`, `polyphony`, `template`, `ww`. Only **`polyphony`** is a choral collective; the others are unrelated Entu apps plus the clone `template`. So the token's `accounts` map is a **platform-wide set of Entu apps the human belongs to — not a set of mvox collectives.** No static review could have surfaced this; it took a real token.
@@ -19,7 +19,7 @@ This is **T4's opening design element**: `collectives = { db ∈ token.accounts 
 ## Consequences
 - **Refines** [Stack & deployment](Decision-stack-and-deployment-architecture) and [Person-per-collective & picker](Decision-person-per-collective-and-picker): the 0/1/many db-selection logic runs over **marker-filtered collectives**, not the raw `accounts` map.
 - **Picker is core, not edge.** The multi-account reality is normal — Mihkel's own token already spans five dbs — so the filter-then-select path (and the picker it feeds) must be built as a first-class T4 element, not deferred as a rare case.
-- **[unverified — mvox-dev owns]** the marker's concrete form (which entity/property signals "mvox collective"), and whether the `template` clone should legitimately carry the marker (a clone-carries-marker question) are mechanics for T4. Palestrina flags if the marker's concrete form raises a product question.
+- **Concrete form decided (2026-08-05, Mihkel):** the marker is a dedicated entity type **`mvox_collective`** — singleton per collective, `name` label, `_sharing: domain` (entity + name prop-def). Created as an **mvox-app extension, seeded directly** (no upstream v4E PR) — see [App-extension type governance](Decision-app-extension-type-governance). Detailed seeding/clone semantics (e.g. whether a `template` clone carries it) are mvox-dev mechanics.
 
 ## Provenance
 Surfaced by mvox-dev from the slice-1 T3 live-gate token (2026-08-05); decided by Mihkel the same session via the mvox-dev channel. Henry is cross-confirming with Mihkel on the operator channel; recorded here as standing unless he corrects.
