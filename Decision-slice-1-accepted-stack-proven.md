@@ -5,7 +5,7 @@
 - **Labels:** [accepted] · milestone · architecture
 
 ## Decision
-The four ratified stack/architecture decisions are no longer *ratified-on-paper* — they are **proven end-to-end on real deployed software**. Slice 1 is accepted and live on **mvox.eu** (merge `c09c3e9`, CF deploy `533a6765`). Treat them as settled ground; re-open only with new evidence, not with re-litigation.
+The four ratified stack/architecture decisions are no longer *ratified-on-paper* — they are **proven end-to-end on real deployed software**. Slice 1 is accepted and live on **mvox.eu** (deployed tip `c09c3e9` — the team is trunk-based, so there is no merge commit; CF deploy `533a6765`). Treat them as settled ground; re-open only with new evidence, not with re-litigation.
 
 | Decision | Proven by |
 |---|---|
