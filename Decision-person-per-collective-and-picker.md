@@ -1,8 +1,8 @@
 # Person-per-collective & minimal picker
 
-**Status:** Accepted · 2026-08-05
-**Deciders:** Mihkel · PO Gama
-**Labels:** [accepted]
+- **Status:** Accepted · 2026-08-05
+- **Deciders:** Mihkel · PO Gama
+- **Labels:** [accepted]
 
 ## Decision
 A person exists **per collective** (per db). Keeping a single identity across collectives is **Entu's future concern — out of scope**; we design nothing for it. When a user's auth token legitimately spans multiple collectives, the app shows a **minimal picker** (choose which collective to enter) — no cross-install identity machinery.

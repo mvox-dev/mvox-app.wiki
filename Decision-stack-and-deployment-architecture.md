@@ -1,11 +1,12 @@
 # Stack & deployment architecture
 
-**Status:** Accepted · 2026-08-05
-**Deciders:** Mihkel (ratified the packet) · mvox-dev (recommended, source-verified) · PO Gama (endorsed)
-**Labels:** [accepted] · CF pipeline specifics [unverified] (confirm at wiring)
+- **Status:** Accepted · 2026-08-05
+- **Deciders:** Mihkel (ratified the packet) · mvox-dev (recommended, source-verified) · PO Gama (endorsed)
+- **Labels:** [accepted] · CF pipeline specifics [unverified] (confirm at wiring)
 
 ## Decision
 Three, ratified together:
+
 1. **Keep the stack** — SvelteKit 2 / Svelte 5 + **Cloudflare Pages**. (Burden-on-switching not met.)
 2. **Client-side SPA, no SSR.**
 3. **One deployment for all collectives**, with the database chosen at **runtime** from the auth token's `accounts` map. No `PUBLIC_ENTU_DB` constant. A new collective = a **db clone**, not a deploy. Multi-account case → a minimal [picker](Decision-person-per-collective-and-picker).

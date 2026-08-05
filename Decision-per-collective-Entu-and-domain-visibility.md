@@ -1,8 +1,8 @@
 # Per-collective Entu & domain visibility
 
-**Status:** Accepted · 2026-08-05
-**Deciders:** Mihkel · PO Gama · verified by mvox-dev (Finn / Palestrina)
-**Labels:** [accepted] · mechanics [verified]
+- **Status:** Accepted · 2026-08-05
+- **Deciders:** Mihkel · PO Gama · verified by mvox-dev (Finn / Palestrina)
+- **Labels:** [accepted] · mechanics [verified]
 
 ## Decision
 **One Entu installation (database) per collective.** The database boundary **is** the collective boundary, so Entu `domain` sharing becomes the natural "visible within this collective" level. A new collective is a **database clone** of the polyphony template — not a new deployment.

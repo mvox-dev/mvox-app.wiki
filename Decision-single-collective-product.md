@@ -1,9 +1,9 @@
 # Single-collective product
 
-**Status:** Accepted · 2026-08-05  
-**Deciders:** Mihkel (product authority) · relayed via Henry · PO Gama  
-**Supersedes:** the multi-org `mvox_v4e_web` product direction (paused; that repo becomes the harvest source)  
-**Labels:** [accepted]
+- **Status:** Accepted · 2026-08-05
+- **Deciders:** Mihkel (product authority) · relayed via Henry · PO Gama
+- **Supersedes:** the multi-org `mvox_v4e_web` product direction (paused; that repo becomes the harvest source)
+- **Labels:** [accepted]
 
 ## Decision
 mvox-app is an app for a **single collective** (choir), not a multi-organisation platform. Simplicity is a **first-class product requirement** — "simple enough to hold in one head." First collective: **Kammerkoor Crede**.

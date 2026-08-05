@@ -1,8 +1,8 @@
 # Import is last
 
-**Status:** Accepted · 2026-08-05
-**Deciders:** Mihkel · PO Gama
-**Labels:** [accepted]
+- **Status:** Accepted · 2026-08-05
+- **Deciders:** Mihkel · PO Gama
+- **Labels:** [accepted]
 
 ## Decision
 No real data goes into Entu until the app works. The Crede source data (currently in the old prototype at `crede.polyphony.uk`) is imported **last**.

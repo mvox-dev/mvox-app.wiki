@@ -1,8 +1,8 @@
 # Slice-gated steering
 
-**Status:** Accepted · 2026-08-05
-**Deciders:** Mihkel · PO Gama · mvox-dev
-**Labels:** [accepted]
+- **Status:** Accepted · 2026-08-05
+- **Deciders:** Mihkel · PO Gama · mvox-dev
+- **Labels:** [accepted]
 
 ## Decision
 The product is steered by **slices with a gate at each boundary**. The PO grooms one slice at a time; the team builds at its rhythm; **every slice ends deployed**, and Mihkel reviews the preview on his phone (mobile-first UX judgement on real software).

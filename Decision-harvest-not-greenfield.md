@@ -1,8 +1,8 @@
 # Harvest, not greenfield
 
-**Status:** Accepted · 2026-08-05
-**Deciders:** Mihkel · PO Gama
-**Labels:** [accepted]
+- **Status:** Accepted · 2026-08-05
+- **Deciders:** Mihkel · PO Gama
+- **Labels:** [accepted]
 
 ## Decision
 The fresh mvox-app build **harvests** the hard-won pieces of the old `mvox_v4e_web` app rather than starting from a blank slate with only lessons in-head.

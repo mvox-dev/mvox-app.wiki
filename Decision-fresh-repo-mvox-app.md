@@ -1,8 +1,8 @@
 # Fresh repo: mvox-app
 
-**Status:** Accepted · 2026-08-05
-**Deciders:** Mihkel · PO Gama
-**Labels:** [accepted]
+- **Status:** Accepted · 2026-08-05
+- **Deciders:** Mihkel · PO Gama
+- **Labels:** [accepted]
 
 ## Decision
 New-era code lives in a **fresh repo, `mvox-dev/mvox-app`**. The old `mvox-dev/mvox_v4e_web` stays live as the **harvest source** and the superseded-era board; it is archived only **after harvest completes**.

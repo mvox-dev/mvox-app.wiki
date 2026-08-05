@@ -1,8 +1,8 @@
 # In-collective contact-subset visibility
 
-**Status:** Accepted · 2026-08-05
-**Deciders:** Mihkel · PO Gama
-**Labels:** [accepted] · mechanics [verified]
+- **Status:** Accepted · 2026-08-05
+- **Deciders:** Mihkel · PO Gama
+- **Labels:** [accepted] · mechanics [verified]
 
 ## Decision
 Within a collective, members see each other's **contact-info subset**: `name`, `email`, `phone`. Sensitive fields — `idcode`, `birthdate`, `notes` — stay **private**.

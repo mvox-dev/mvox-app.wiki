@@ -2,6 +2,7 @@
 - [Home](Home)
 
 **Founding decisions**
+
 1. [Single-collective product](Decision-single-collective-product)
 2. [Per-collective Entu & visibility](Decision-per-collective-Entu-and-domain-visibility)
 3. [Contact-subset visibility](Decision-in-collective-contact-subset-visibility)
