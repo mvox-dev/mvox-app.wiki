@@ -27,6 +27,10 @@
 
 14. [No RSVP tally](Decision-no-rsvp-tally)
 
+**Process**
+
+15. [Slice-1 retro outcomes](Decision-slice-1-retro-outcomes)
+
 **Reference & procedure**
 
 - [Entu & mvox glossary](Reference-entu-glossary)
