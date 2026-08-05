@@ -36,6 +36,9 @@ The alternative was trailing-double-space line breaks, which render a tighter fr
 ## Slice-1 outcome — 2026-08-06
 13. [Slice 1 accepted — the walking skeleton is proven in production](Decision-slice-1-accepted-stack-proven)
 
+## Slice-2 decisions — 2026-08-06
+14. [No RSVP tally — counts are not shown](Decision-no-rsvp-tally) (value objection, not cost — read before proposing it again)
+
 ## Reference & procedure
 - [Entu & mvox glossary](Reference-entu-glossary) — the vocabulary: buckets, `_sharing`, `userStr`, `accounts`, marker, collective.
 - [Runbook — Entu visibility](Runbook-entu-visibility) — the doing half: make a field member-visible, diagnose a 403, diagnose a missing property, seed a type, provision a collective.

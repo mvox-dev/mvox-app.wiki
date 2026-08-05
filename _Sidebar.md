@@ -23,6 +23,10 @@
 
 13. [Slice 1 accepted — stack proven](Decision-slice-1-accepted-stack-proven)
 
+**Slice-2 decisions**
+
+14. [No RSVP tally](Decision-no-rsvp-tally)
+
 **Reference & procedure**
 
 - [Entu & mvox glossary](Reference-entu-glossary)
