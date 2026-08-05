@@ -18,6 +18,7 @@ The "is polyphony dev or production?" question kept re-surfacing and costing cyc
 - Free to test against polyphony (e.g. T4's live filter-to-polyphony) with **no PII exposure** — consistent with [Import is last](Decision-import-is-last).
 - The stale `architecture-decisions.md` claim is **superseded in place** on the mvox-dev side (their internal doc, outside the PO read surface); this wiki page is the PO-record authority.
 - App-extension types (`mvox_collective` and future markers/config) skip the `entu/research` PR flow — full statement on the [governance page](Decision-app-extension-type-governance).
+- **Clone hygiene (radar):** anything cloned from polyphony **inherits the `mvox_collective` marker** — today that is the feature (a new collective is born marked), but it means "clone polyphony" must never become the casual way to spin up a **non-collective** db, or the [marker filter](Decision-collective-marker-db-filter) silently over-includes it. To capture as a line in the db-clone **provisioning runbook** when that infra is confirmed (rides the ratified-stack provisioning rider).
 
 ## Provenance
 Mihkel ruled 2026-08-05 (via mvox-dev channel), consolidating the dev/test status, the ops-escalation boundary, and the production-clone model into one declaration. Recorded on the mvox-dev side in their CLAUDE.md + `architecture-decisions.md`.

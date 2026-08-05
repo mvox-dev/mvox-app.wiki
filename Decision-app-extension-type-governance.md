@@ -16,6 +16,7 @@ An app-specific marker/config **entity type** in mvox-app that is **not** canoni
 - **First instance:** the `mvox_collective` marker type — see [Collective marker db-filter](Decision-collective-marker-db-filter).
 - **Operational boundary** (what needs the PO nod vs what is pre-authorized on the dev/test collective) is stated on [polyphony — the dev/test collective](Decision-polyphony-dev-test-collective): routine synthetic-data ops are pre-authorized; genuine schema-shape changes (new types, new sharing model) take a quick PO nod.
 - **[process — positive instance]** the data manager (Pérotin) held-and-escalated rather than treating run-authorization as type-creation authorization — the type-creation-is-a-PO-decision boundary working as designed. Retro input.
+- **Applying the boundary (default test):** `mvox_collective` was cleanly app-specific, but future candidates (RSVP state, notification prefs, whatever later slices need) will sit closer to the canonical line and the fast path will tempt. When a case is gray, ask: would this type make sense in **any** Entu choral app (→ canonical v4E, upstream PR) or **only** in mvox-app (→ extension, direct seed)? Default to asking; the schema-shape → PO-nod checkpoint is the guard.
 
 ## Provenance
 Mihkel ruled 2026-08-05 via the mvox-dev channel, on Pérotin's escalation relayed by Palestrina. Standing per the first-hand-Mihkel precedent; Henry aware (operator-side).
