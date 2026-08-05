@@ -22,3 +22,8 @@
 **Slice-1 outcome**
 
 13. [Slice 1 accepted — stack proven](Decision-slice-1-accepted-stack-proven)
+
+**Reference & procedure**
+
+- [Entu & mvox glossary](Reference-entu-glossary)
+- [Runbook — Entu visibility](Runbook-entu-visibility)

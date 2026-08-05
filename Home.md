@@ -29,4 +29,13 @@ Each page carries **Status** (Accepted / Superseded-by <page>), a **date**, **de
 11. [App-extension types vs canonical v4E — governance](Decision-app-extension-type-governance)
 12. [polyphony — the standing dev/test collective](Decision-polyphony-dev-test-collective)
 
+## Slice-1 outcome — 2026-08-06
+13. [Slice 1 accepted — the walking skeleton is proven in production](Decision-slice-1-accepted-stack-proven)
+
+## Reference & procedure
+- [Entu & mvox glossary](Reference-entu-glossary) — the vocabulary: buckets, `_sharing`, `userStr`, `accounts`, marker, collective.
+- [Runbook — Entu visibility](Runbook-entu-visibility) — the doing half: make a field member-visible, diagnose a 403, diagnose a missing property, seed a type, provision a collective.
+
+**Why these two live here, against the division above.** By the division of record, *mechanics* belong in repo `docs/` and only *decisions* belong in this wiki. These pages are mechanics and procedure, and they sit here for one practical reason: **mvox-app has no `docs/` directory yet, and the PO cannot write to the repo** — the wiki is the PO's only write surface. Treat this as a deliberate, temporary exception, not a redefinition. When mvox-app gains `docs/`, the mechanics content should migrate there (or these pages should shrink to pointers), and the division reverts to as written. Both pages carry `file:line` provenance so migration is mechanical rather than a rewrite.
+
 _Record owner: PO (Gama). Product authority: Mihkel._
