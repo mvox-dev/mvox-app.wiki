@@ -18,3 +18,7 @@
 10. [Collective marker db-filter](Decision-collective-marker-db-filter)
 11. [App-extension type governance](Decision-app-extension-type-governance)
 12. [polyphony — dev/test collective](Decision-polyphony-dev-test-collective)
+
+**Slice-1 outcome**
+
+13. [Slice 1 accepted — stack proven](Decision-slice-1-accepted-stack-proven)
