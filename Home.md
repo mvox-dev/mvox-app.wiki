@@ -48,6 +48,7 @@ The alternative was trailing-double-space line breaks, which render a tighter fr
 ## Slice-3 decisions — 2026-08-06
 17. [Person sharing posture — a deliberate divergence from canonical v4E](Decision-person-sharing-posture-divergence) — why our `person` is `domain` where canonical is `public`
 18. [Real-time reactivity — banked](Decision-realtime-reactivity-banked) — no native change-feed exists; facts settled so reopening costs nothing
+19. [Per-user visibility opt-out — not buildable](Decision-per-user-visibility-optout-not-buildable) — visibility is a global per-field decision; two source-verified walls
 
 ## Reference & procedure
 - [Entu & mvox glossary](Reference-entu-glossary) — the vocabulary: buckets, `_sharing`, `userStr`, `accounts`, marker, collective.
