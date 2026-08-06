@@ -19,6 +19,16 @@ Within a collective, members see each other's **contact-info subset**; sensitive
 >
 > **The current list:** shared `name`, `email` · private `notes`.
 >
+> ---
+> **QUALIFIED 2026-08-06 (later the same day) — the canonical claim above is true; the inference drawn from it is not.** This is not a correction of the canonical fact: `phone`, `idcode` and `birthdate` genuinely do not exist in canonical v4E `person` (verified — canonical carries exactly `name`, `voice`, `bio`, `photo`, `notes`, `preferred_contact_email`, `preferences`, `entu_user`, `email`).
+>
+> **But they do exist in live polyphony, and they are `_sharing: domain` right now.** Live `person` carries **21** property-definitions against canonical's 9 — the extras include `idcode`, `birthdate`, `phone`, `address`, `county`, `town`, `postalcode`, `timezone`, `locale`, none of which canonical has ever contained. Confirmed by first-hand live query (mvox-dev, 2026-08-06), 21/21 at `domain`.
+>
+> **So narrowing the protection model to `name`+`email` removed the three most sensitive fields in the system from scope, on a true statement about a different system.** The decision's original instinct — protect `idcode`, `birthdate`, `phone` — was right about the database we actually run.
+>
+> **The reusable lesson: canonical v4E is not evidence about live polyphony.** Canonical is a specification of a shared schema; our database is a larger, divergent thing. *"Canonical says X, therefore our data is X"* is unsound, and it produced this error in a marker written specifically to correct an error. Resolution of the field scope is on mvox-app#21.
+> ---
+>
 > **The shape of the decision is unchanged and is not superseded** — a subset shared in-collective, sensitive fields private, achieved through per-property sharing on one person type. Only the enumeration was wrong.
 >
 > Ruled by Mihkel 2026-08-06 ("narrow the model to existing fields") when slice-3 grooming surfaced the gap. The alternative was proposing the missing fields to canonical v4E by PR; he chose to narrow rather than to extend the shared schema. Should those fields ever be wanted, that is the route — and it is a decision outside mvox, not a PO sign-off.
