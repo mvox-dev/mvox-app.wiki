@@ -22,6 +22,28 @@
 
 ---
 
+## 1b. Create an entity that must be private — the create-time `_sharing` copy
+
+**Read this before writing any create call for an entity that carries a `_parent`.** It is the single most consequential mechanic on this page for new code, and it is invisible until it bites.
+
+**Mechanism** · [SRC] `entu-api utils/entity.js:296-327` (`inheritParentProperties`, called from `setEntity`'s create-only branch)
+On create, entu-api **copies the parent's `_sharing` onto the new child** — but **only when the create payload omits `_sharing`** (`needsSharing = !properties.some(x => x.type === '_sharing')`, `:303`/`:306`). Any explicit `_sharing` in the same POST — including `private` — **suppresses the copy entirely**. It is gated on the request carrying a `_parent` reference; where multiple parents disagree, `public` beats `domain`. Deterministic and synchronous inside the POST: no async re-aggregation, no race.
+
+**The rule, and it applies to every entity type with a `_parent` — not just `rsvp`:**
+
+> **Every create that wants private-by-default must set `_sharing` explicitly in the same POST. There is no other opt-out point.**
+
+**Do:** put `{ type: '_sharing', string: 'private' }` in the create payload. **Do not** create first and correct after — the child is already materialised at the parent's tier in between, and correcting it is a second write that can fail on its own.
+
+**Why this surprises people:** the natural assumption is that a child of a private parent is private, which is true — and the trap is the mirror case. A child of a **`domain`-shared parent silently becomes `domain`**. Our own [contact-subset decision](Decision-in-collective-contact-subset-visibility) makes `person` entities `domain`-shared, so **every child of a person is exposed by default in this product**. That is how slice 2's RSVPs briefly became readable by any member.
+
+**This is distinct from `_inheritrights`** · [SRC] `aggregate.js:168`
+The schema's statement that `_sharing` does not inherit via `_inheritrights` is **true and unrelated** — that is the *read-time rights cascade*. This is a *create-time server-side default*, a different mechanism at a different moment. Both can be true at once, and confusing them is what made this hard to pin.
+
+**Provenance note worth keeping:** this is an **entu-api implementation detail, not a v4E design choice.** The canonical schema does not describe it because it is not a schema decision. So the schema is not wrong here — it is silent, and silence about an API's default behaviour is not a claim that no default exists.
+
+---
+
 ## 2. Add a new property to the person type
 
 **Do:** decide its tier *before* creating it, and treat `private` as the default. Ask whether an in-collective member has a reason to see it; if the answer needs a paragraph, it is `private`.
