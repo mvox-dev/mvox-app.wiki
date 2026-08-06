@@ -32,6 +32,11 @@
 
 15. [Slice-1 retro outcomes](Decision-slice-1-retro-outcomes)
 
+**Slice-3 decisions**
+
+17. [Person sharing posture — divergence](Decision-person-sharing-posture-divergence)
+18. [Reactivity — banked](Decision-realtime-reactivity-banked)
+
 **Reference & procedure**
 
 - [Entu & mvox glossary](Reference-entu-glossary)

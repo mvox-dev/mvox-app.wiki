@@ -45,6 +45,10 @@ The alternative was trailing-double-space line breaks, which render a tighter fr
 ## Process — 2026-08-06
 15. [Slice-1 retro outcomes](Decision-slice-1-retro-outcomes) — how mvox-dev and the PO work together: trunk-based with strict issue-refs, `ready` scoped, live gate required, superseded-in-place marker
 
+## Slice-3 decisions — 2026-08-06
+17. [Person sharing posture — a deliberate divergence from canonical v4E](Decision-person-sharing-posture-divergence) — why our `person` is `domain` where canonical is `public`
+18. [Real-time reactivity — banked](Decision-realtime-reactivity-banked) — no native change-feed exists; facts settled so reopening costs nothing
+
 ## Reference & procedure
 - [Entu & mvox glossary](Reference-entu-glossary) — the vocabulary: buckets, `_sharing`, `userStr`, `accounts`, marker, collective.
 - [Runbook — Entu visibility](Runbook-entu-visibility) — the doing half: make a field member-visible, diagnose a 403, diagnose a missing property, seed a type, provision a collective.
