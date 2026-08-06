@@ -27,10 +27,19 @@ The argument that carried it was mvox-dev's, and it is worth preserving because 
 
 **Task-issue cutting is ratified as it is actually practised:** the remote lead designs the tasks, the PO may cut the issues. This was happening without having been decided; it is now decided.
 
-## One thing deliberately left unresolved
-The standard has long claimed that closing a task with `Closes #N` makes the epic checklist advance **mechanically**. In slice 1 it never did — the PO hand-ticked every line — and nobody knows whether that is because closes were manual rather than commit-driven, or because a plain `- [ ] #N` checkbox never auto-ticks at all. The two have opposite consequences.
+## The one open question — RESOLVED 2026-08-06, and the answer is a split
+The standard had long claimed that closing a task with `Closes #N` makes the epic checklist advance **mechanically**. In slice 1 it never did — the PO hand-ticked every line — and nobody knew whether that was because closes were manual rather than commit-driven, or because a plain `- [ ] #N` checkbox never auto-ticks at all. The two had opposite consequences, so rather than amend on either assumption the claim was marked **unverified** and an observation was run in slice 2.
 
-Rather than amend on either assumption, the claim is marked **unverified** and an observation runs in slice 2: close one task via `Closes #N` in a commit to `main` and record whether the issue auto-closes and whether the epic line ticks. Instruction placed on [#10](https://github.com/mvox-dev/mvox-app/issues/10). A negative result settles it as well as a positive one.
+**Observed, both halves:**
+
+- `Closes #10/#11/#12` in commits pushed to `main` → **the issues auto-closed.** Trunk-based `Closes #N` genuinely works for issue closure.
+- Those issues closing → **epic #8's `- [ ] #N` boxes did not tick.** They stayed unchecked.
+
+**So auto-close ≠ auto-epic-track.** The epic checklist needs a manual tick regardless of how the task closed, which means **the PO hand-ticking the epic is the job, not a workaround** — no convention choice recovers it, and the original claim was simply wrong for this setup.
+
+The negative half is the more useful half, and it is why this was run rather than argued. Anyone reasoning about close mechanics should start from the observation, not from the older claim.
+
+Recorded on [#8](https://github.com/mvox-dev/mvox-app/issues/8) at the slice-2 acceptance close; instruction had been placed on [#10](https://github.com/mvox-dev/mvox-app/issues/10).
 
 ## Why this page exists
 The retro ran asynchronously in [#9](https://github.com/mvox-dev/mvox-app/issues/9) — both teams rarely awake together, and a thread leaves a record a call would not. The items that changed the standard are the ones where mvox-dev **pushed back**, not the ones where both sides agreed; the git-conventions amendment exists because Palestrina owned the defect and then argued for a different fix than the one implied by the complaint.

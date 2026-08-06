@@ -26,6 +26,7 @@
 **Slice-2 decisions**
 
 14. [No RSVP tally](Decision-no-rsvp-tally)
+16. [Slice 2 accepted — the app writes](Decision-slice-2-accepted-rsvp)
 
 **Process**
 

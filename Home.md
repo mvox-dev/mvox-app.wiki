@@ -39,6 +39,9 @@ The alternative was trailing-double-space line breaks, which render a tighter fr
 ## Slice-2 decisions — 2026-08-06
 14. [No RSVP tally — counts are not shown](Decision-no-rsvp-tally) (value objection, not cost — read before proposing it again)
 
+## Slice-2 outcome — 2026-08-06
+16. [Slice 2 accepted — the app writes](Decision-slice-2-accepted-rsvp) — RSVP singer-side live; native write on the singer's own token, no server
+
 ## Process — 2026-08-06
 15. [Slice-1 retro outcomes](Decision-slice-1-retro-outcomes) — how mvox-dev and the PO work together: trunk-based with strict issue-refs, `ready` scoped, live gate required, superseded-in-place marker
 
