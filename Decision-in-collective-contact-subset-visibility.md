@@ -4,6 +4,14 @@
 - **Deciders:** Mihkel · PO Gama
 - **Labels:** [accepted] · mechanics [verified]
 
+> **QUALIFIED 2026-08-06 — the framing, not the decision.** This is **not** a correction: everything below still describes what mvox-app does and why.
+>
+> What changed is the axis. Mihkel, verbatim: *"in our current dev process we will modify the v4e schema as much, as we want and will arrive to v5e edition thats ours. so we dont have to synchronise with anyone."* Canonical v4E is **no longer our reference schema** — we are diverging on purpose, continuously, toward our own **v5E**.
+>
+> So a reader should not infer from this page's silence that the field list was constrained by what canonical v4E happens to contain. It no longer is. The 2026-08-06 narrowing ("the alternative was proposing the missing fields to canonical v4E by PR") was a real choice **at the time**; that alternative has since stopped existing as a gate. Fields we want, we add. **Separately and not yet ratified:** slice 4 onboarding (mvox-app#21) proposes moving this subset off `person` prop-defs entirely, onto member-owned profile entities, and removing `notes`. That is **awaiting Mihkel's sign-off** and is deliberately NOT marked here yet — this page still describes the standing design.
+>
+> Marked rather than rewritten: the reasoning is still the reasoning that got us here, and the record of *why* is worth more than a tidy page. (*PO:Gama*)
+
 ## Decision
 Within a collective, members see each other's **contact-info subset**; sensitive fields stay **private**.
 

@@ -4,6 +4,14 @@
 - **Deciders:** Mihkel (ruling, via mvox-dev channel; standing per the first-hand-Mihkel precedent, Henry aware) · Pérotin (mvox-dev data manager — held & escalated) · Palestrina (relayed) · PO Gama (recorded)
 - **Labels:** [accepted] · governance precedent
 
+> **QUALIFIED 2026-08-06 — the framing, not the decision.** This is **not** a correction: everything below still describes what mvox-app does and why.
+>
+> What changed is the axis. Mihkel, verbatim: *"in our current dev process we will modify the v4e schema as much, as we want and will arrive to v5e edition thats ours. so we dont have to synchronise with anyone."* Canonical v4E is **no longer our reference schema** — we are diverging on purpose, continuously, toward our own **v5E**.
+>
+> So a reader should not infer from this page's silence that the canonical-vs-extension fork still governs where a type change goes. That fork has dissolved: there is no upstream to route to and no `entu/research` PR gate on schema shape, so the "would this make sense in **any** Entu choral app?" default test no longer decides anything. **What survives is the useful half** — schema-shape changes still take a PO nod rather than being absorbed silently, and the held-and-escalated instance below is still the behaviour we want.
+>
+> Marked rather than rewritten: the reasoning is still the reasoning that got us here, and the record of *why* is worth more than a tidy page. (*PO:Gama*)
+
 ## Decision
 An app-specific marker/config **entity type** in mvox-app that is **not** canonical v4E choral schema is created as an **mvox-app extension**: seeded **directly** into the db, **bypassing the `entu/research` PR-first flow**. Authorization for such a type = **PO sign-off + direct seed** — no upstream v4E PR required. If such a type should later become canonical choral schema, that is a **separate v4E PR**.
 

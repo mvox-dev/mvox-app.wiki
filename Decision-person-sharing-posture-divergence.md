@@ -4,6 +4,14 @@
 - **Deciders:** Mihkel (ruled — *"ratify our sharing posture"*) · PO Gama (surfaced, recorded)
 - **Labels:** [accepted] · schema · governance
 
+> **QUALIFIED 2026-08-06 — the framing, not the decision.** This is **not** a correction: everything below still describes what mvox-app does and why.
+>
+> What changed is the axis. Mihkel, verbatim: *"in our current dev process we will modify the v4e schema as much, as we want and will arrive to v5e edition thats ours. so we dont have to synchronise with anyone."* Canonical v4E is **no longer our reference schema** — we are diverging on purpose, continuously, toward our own **v5E**.
+>
+> So a reader should not infer from this page's silence that a deviation from canonical needs ratifying, or that "divergence" is still a meaningful category here. `person` at `domain` is simply **our schema**, reaffirmed by Mihkel on 2026-08-06 (*"person remains domain visible"*) while designing onboarding — it no longer needs defending against a canonical it is not measured by. The page title's word "divergence" is now historical.
+>
+> Marked rather than rewritten: the reasoning is still the reasoning that got us here, and the record of *why* is worth more than a tidy page. (*PO:Gama*)
+
 ## Decision
 mvox-app shares `person` entities at **`domain`** — visible inside the collective, invisible outside it. Canonical v4E shares `person` at **`public`**. This is a **deliberate, ratified divergence**, not a misconfiguration.
 
