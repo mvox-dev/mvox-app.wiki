@@ -8,6 +8,29 @@
 
 ---
 
+## 0. Where a `person` comes from — and why, right now, one doesn't
+
+**Read this before assuming a signed-in user has a record.** It is the first thing every other entry depends on, and it is currently false in the direction people assume.
+
+**Mechanism** · [SRC] `entu-api routes/auth/index.get.js:224` (the gate), `:289` (`createUserForAccount`)
+Entu auto-creates a `person` on OAuth sign-in **only when the sign-in carries `db=` scoping to a single account** (and no `invite=`). The database entity must also carry a valid self-referencing `add_user` — polyphony's does, and the auto-create has demonstrably worked through it before.
+
+**Our app deliberately does not pass it** · [SRC] `mvox-app src/routes/auth/[provider]/build-oauth-init-url.ts:16`, `src/lib/auth/exchange.ts:29` — both say *"DB-AGNOSTIC / DB-LESS BY DESIGN (T3): no `?db=` is passed."*
+
+**Consequence, verified live 2026-08-06:** **a brand-new identity signing in gets no `person` in polyphony at all.** Auto-provisioning is **off by construction**, not broken. The accounts that do have persons predate the db-less login. A fresh sign-in reports "no collectives yet" — which is accurate, and not the bug it resembles.
+
+**Do not read this as a missing parameter to switch on.** The absence was a considered T3 decision (one deployment, runtime db-selection from the token, no build-time db binding). Passing `db=` would turn auto-create on *and* revisit that decision — a design change, not a flag.
+
+**So a new member's `person` gets created by exactly one of:**
+1. **Passing `db=` at OAuth init** — enables auto-create; requires re-opening T3's db-less reasoning.
+2. **A dedicated create path** — invite/onboarding flow, or an ops action.
+
+**This is the onboarding slice's opening question**, and it is materially larger than the "what you see with zero collectives" screen the candidate description implied. Anyone grooming onboarding should start here rather than rediscovering it.
+
+**Consequence for test fixtures:** a second test account cannot be stood up by signing in. It has to be created deliberately — which also means such a fixture is a *constructed* case and tells you nothing incidental about what a real new member's record looks like.
+
+---
+
 ## 1. Make a field visible to members but not outsiders
 
 **Goal:** in-collective readers see `phone`; nobody else does.
