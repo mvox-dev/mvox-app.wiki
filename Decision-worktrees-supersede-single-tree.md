@@ -19,6 +19,7 @@ The alternative — keeping the single tree with a stricter check-before-checkou
 
 - **2026-08-07, #36 RED:** Tallis's commit landed on `main` via the shared-HEAD race; self-recovered (`branch -f` to preserve the work, `reset --hard origin/main`), independently verified by Palestrina, `main`==`origin`@`8c65677`, nothing lost. Process correction (unilateral `reset --hard`) folded into item 3 above.
 - **Earlier same session:** Josquin flagged the same risk class on the roster/docs commit.
+- **2026-08-07, during this decision's own rollout (third incident):** freeing `feat/36-invite-domain-member` from the shared tree to create the #36 worktree exposed Pérotin's uncommitted T3.1 provisioning script sitting on Tallis's branch — the wrong place, survived intact, and landed on the branch matching his commit-direct convention by luck, not design. Found *because* the partition was being built; had the shared-HEAD regime continued, it would have compounded silently. Rollout handling ratified: in-flight work finishes in the shared tree by exception, the convention binds from each agent's next task — control acting at the seam, not into the running task.
 
 Cease-is-not-revert note, per standing control semantics: Tallis's *preserve-first* instinct (`branch -f` before any reset) was exactly right and is part of what item 3 protects — the go-ahead requirement exists so that the *destroy* half of a recovery is never a unilateral call in a shared surface.
 
