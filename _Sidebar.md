@@ -37,6 +37,7 @@
 17. [Person sharing posture — divergence](Decision-person-sharing-posture-divergence)
 18. [Reactivity — banked](Decision-realtime-reactivity-banked)
 19. [Per-user visibility opt-out — not buildable](Decision-per-user-visibility-optout-not-buildable)
+20. [Worktrees supersede single-tree](Decision-worktrees-supersede-single-tree)
 
 **Reference & procedure**
 

@@ -49,6 +49,7 @@ The alternative was trailing-double-space line breaks, which render a tighter fr
 17. [Person sharing posture — a deliberate divergence from canonical v4E](Decision-person-sharing-posture-divergence) — why our `person` is `domain` where canonical is `public`
 18. [Real-time reactivity — banked](Decision-realtime-reactivity-banked) — no native change-feed exists; facts settled so reopening costs nothing
 19. [Per-user visibility opt-out — not buildable](Decision-per-user-visibility-optout-not-buildable) — visibility is a global per-field decision; two source-verified walls
+20. [Worktrees supersede single-tree serialization](Decision-worktrees-supersede-single-tree) — concurrent builders get per-agent worktrees; shared tree = integration/deploy only; destructive ref surgery there needs the lead's go-ahead
 
 ## Reference & procedure
 - [Entu & mvox glossary](Reference-entu-glossary) — the vocabulary: buckets, `_sharing`, `userStr`, `accounts`, marker, collective.
