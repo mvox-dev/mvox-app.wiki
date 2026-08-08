@@ -47,7 +47,7 @@
 
 - [Invite chain](Stories-invite-chain)
 - [Nav 1.0](Stories-nav)
-- [Library 1.0 (proposed)](Stories-library)
+- [Library 1.0](Stories-library)
 
 **Reference & procedure**
 
