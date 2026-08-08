@@ -2,7 +2,7 @@
 
 **The first before-not-after stories page** (Mihkel, 2026-08-08: *"we should prepare them actually __before__ not after dev cycle"* — [Decision 21](Decision-user-stories-wiki-before-dev)). Written after #49's sign-off but **before any shell code exists** (T5.2 holds on the T5.0 shape pick); the epic's acceptance criteria derive from these stories. Future slices: stories drafted at epic design, ratified with sign-off.
 
-**Status:** all stories below RATIFIED 2026-08-08 by #49's sign-off (Mihkel, verbatim: *"#49 is well-built. your suggestions accepted"*), except the shape story, which awaits his T5.0 pick.
+**Status:** all stories below RATIFIED 2026-08-08 by #49's sign-off (Mihkel, verbatim: *"#49 is well-built. your suggestions accepted"*). **Shape story RATIFIED 2026-08-08 by the T5.0 pick, corrected form (on #49): three shapes at three breakpoints — portrait phone = A (bottom tab bar), landscape phone/tablet = C (spine rail), desktop = B (top bar).** Supersedes the interim "A+C" phrasing; T5.2 builds all three responsive states.
 
 ---
 
