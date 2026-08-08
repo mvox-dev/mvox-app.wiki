@@ -52,7 +52,7 @@
 - [Invite chain](Stories-invite-chain)
 - [Nav 1.0](Stories-nav)
 - [Library 1.0](Stories-library)
-- [Lending 1.0](Stories-lending) *(PROPOSED)*
+- [Lending 1.0](Stories-lending)
 
 **Reference & procedure**
 

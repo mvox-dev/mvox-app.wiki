@@ -58,7 +58,7 @@ The alternative was trailing-double-space line breaks, which render a tighter fr
 22. [Slices 3 & 4 accepted — invite & profiles](Decision-slices-3-4-accepted-invite-and-profiles) — roster live on two seats; invite-only entry; person = identity link; three member-owned profile entities, profiles the sole name source; both privacy gates passed with positive controls
 
 ## User stories
-- [Invite chain](Stories-invite-chain) · [Nav 1.0](Stories-nav) · [Library 1.0](Stories-library) · [Lending 1.0](Stories-lending) *(PROPOSED)*
+- [Invite chain](Stories-invite-chain) · [Nav 1.0](Stories-nav) · [Library 1.0](Stories-library) · [Lending 1.0](Stories-lending)
 
 ## Reference & procedure
 - [Entu & mvox glossary](Reference-entu-glossary) — the vocabulary: buckets, `_sharing`, `userStr`, `accounts`, marker, collective.
