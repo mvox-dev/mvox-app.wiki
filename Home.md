@@ -51,6 +51,15 @@ The alternative was trailing-double-space line breaks, which render a tighter fr
 19. [Per-user visibility opt-out — not buildable](Decision-per-user-visibility-optout-not-buildable) — visibility is a global per-field decision; two source-verified walls
 20. [Worktrees supersede single-tree serialization](Decision-worktrees-supersede-single-tree) — concurrent builders get per-agent worktrees; shared tree = integration/deploy only; destructive ref surgery there needs the lead's go-ahead
 
+## Slice-5 / process decisions — 2026-08-08
+21. [User stories — wiki, before dev](Decision-user-stories-wiki-before-dev) — stories are drafted and ratified on the wiki *before* a slice's build dispatch; the epic links them
+
+## Slice-3/4 outcome — 2026-08-07
+22. [Slices 3 & 4 accepted — invite & profiles](Decision-slices-3-4-accepted-invite-and-profiles) — roster live on two seats; invite-only entry; person = identity link; three member-owned profile entities, profiles the sole name source; both privacy gates passed with positive controls
+
+## User stories
+- [Invite chain](Stories-invite-chain) · [Nav 1.0](Stories-nav) · [Library 1.0](Stories-library)
+
 ## Reference & procedure
 - [Entu & mvox glossary](Reference-entu-glossary) — the vocabulary: buckets, `_sharing`, `userStr`, `accounts`, marker, collective.
 - [Runbook — Entu visibility](Runbook-entu-visibility) — the doing half: make a field member-visible, diagnose a 403, diagnose a missing property, seed a type, provision a collective.

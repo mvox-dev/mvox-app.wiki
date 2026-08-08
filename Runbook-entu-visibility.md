@@ -8,29 +8,25 @@
 
 ---
 
-## 0. Where a `person` comes from — and why, right now, one doesn't
+## 0. Where a `person` comes from — the invite path
 
-**Read this before assuming a signed-in user has a record.** It is the first thing every other entry depends on, and it is currently false in the direction people assume.
+*Rewritten 2026-08-08, the rewrite the previous revision's QUALIFIED note promised at T4.9's live gate (mvox-app#29, closed 2026-08-07). The pre-slice-4 text — written when NO create path existed and auto-provision was the open question — is in this page's git history.*
 
-**Mechanism** · [SRC] `entu-api routes/auth/index.get.js:224` (the gate), `:289` (`createUserForAccount`)
-Entu auto-creates a `person` on OAuth sign-in **only when the sign-in carries `db=` scoping to a single account** (and no `invite=`). The database entity must also carry a valid self-referencing `add_user` — polyphony's does, and the auto-create has demonstrably worked through it before.
+**Read this before assuming a signed-in user has a record.** Person creation is **invite-only**, by design in the app and by disarmament in the data:
 
-> **QUALIFIED 2026-08-07 — "valid self-referencing" overstates; the code checks only existence.** Finn's source read (slice-4 `add_user` question, mvox-app#29): the auto-create gate and its parent discovery read `add_user.reference` behind a bare **`$exists`** bar (`index.get.js:236, 295-303`) — **no self-referencing comparison, no validation of the value anywhere; `add_user` is pure admin data to entu-api.** "Self-referencing" described polyphony's *historical value* (it pointed at the db entity's own `_id`), not a code requirement. The consequence that matters: **ANY `add_user` value re-arms public auto-provision — there is no safe shape.**
-> Also historical since 2026-08-06: **polyphony's sole `add_user` value is deleted** (mvox-app#22), so "polyphony's does" is past tense. The invite flow derives the person-parent from the database entity's own `_id` instead — same parent, no property, `add_user` stays deleted (fix lands at the T4.9 seam, mvox-app#29). This paragraph's §0 framing ("one doesn't get created") predates slice 4's invite path entirely; the fuller §0 rewrite follows T4.9's live gate. (*PO:Gama*)
+- **Auto-provision is off by construction** · [SRC] `mvox-app src/routes/auth/[provider]/build-oauth-init-url.ts:16`, `src/lib/auth/exchange.ts:29` — the app passes no `?db=` at OAuth init (*"DB-AGNOSTIC / DB-LESS BY DESIGN (T3)"*), and Entu auto-creates a person only on a `db=`-scoped sign-in (`entu-api routes/auth/index.get.js:224`, `:289`). Not a missing flag: a considered T3 decision (one deployment, runtime db-selection from the token).
+- **…and disarmed at the data.** Entu's auto-create additionally requires the database entity to carry `add_user` — read behind a bare **`$exists`** check, value never validated (`index.get.js:236, 295-303`, Finn's source read on #29): **ANY `add_user` value re-arms public auto-provision; there is no safe shape.** polyphony's sole value is **deleted** (mvox-app#22) and nothing in the invite flow reads it — the person-parent is derived from the database entity's own `_id` instead (the `resolvePersonParentId` fix, live-confirmed at the #29 gate). The guard is that no value exists; keep it that way.
 
-**Our app deliberately does not pass it** · [SRC] `mvox-app src/routes/auth/[provider]/build-oauth-init-url.ts:16`, `src/lib/auth/exchange.ts:29` — both say *"DB-AGNOSTIC / DB-LESS BY DESIGN (T3): no `?db=` is passed."*
+**The one create path is the invite chain** — full narrative in [Invite flow](Reference-invite-flow), authority in the repo anchor `docs/architecture/invite-flow.md`. What the rest of this page depends on:
 
-**Consequence, verified live 2026-08-06:** **a brand-new identity signing in gets no `person` in polyphony at all.** Auto-provisioning is **off by construction**, not broken. The accounts that do have persons predate the db-less login. A fresh sign-in reports "no collectives yet" — which is accurate, and not the bug it resembles.
+1. **An admin mints the slot deliberately** — creates the `person` + `member` rows and generates the invite (fixed trigger constant, never the invitee's email — #34, compile-time-enforced). **Who may invite is Entu's admin config, not app code:** person-create under the db entity requires the caller in the parent's `_expander`/`_editor`/`_owner` — [LIVE, #29 check 1] a non-admin gets a 400 there. The parent-expander list is the de facto who-may-invite register.
+2. **The ticket is an anonymous bearer JWT** `{db, entityId}` — first-claim-wins, redeem-once, expiry enforced at redemption. [LIVE] lifetime **24h** on the deploy (source at the pinned commit says 7d — deployed ≠ pinned; recorded on #23/#29).
+3. **The person is an identity link, nothing more** — `_sharing: domain`, admin-owned, the member holds `_editor`; it carries **no name or email** (T3.5/#36 dropped the fields). Names live exclusively in the member-owned **profile entities** (public/domain/private, lazy-created on first save, create path type-enforcing `_inheritrights: false` + explicit `_sharing` — #25): **profiles are the sole name source.** The completion gate (#28) redirects a member without a readable name to the profile page — satisfied by a name at **domain OR public** tier (Mihkel ruling, #58).
 
-**Do not read this as a missing parameter to switch on.** The absence was a considered T3 decision (one deployment, runtime db-selection from the token, no build-time db binding). Passing `db=` would turn auto-create on *and* revisit that decision — a design change, not a flag.
-
-**So a new member's `person` gets created by exactly one of:**
-1. **Passing `db=` at OAuth init** — enables auto-create; requires re-opening T3's db-less reasoning.
-2. **A dedicated create path** — invite/onboarding flow, or an ops action.
-
-**This is the onboarding slice's opening question**, and it is materially larger than the "what you see with zero collectives" screen the candidate description implied. Anyone grooming onboarding should start here rather than rediscovering it.
-
-**Consequence for test fixtures:** a second test account cannot be stood up by signing in. It has to be created deliberately — which also means such a fixture is a *constructed* case and tells you nothing incidental about what a real new member's record looks like.
+**Consequences:**
+- A fresh identity signing in **without an invite** still gets no `person` — "no collectives yet" is accurate, not the bug it resembles.
+- The pre-rewrite text called the create path "the onboarding slice's opening question" — **answered**: the dedicated create path (its option 2) was chosen and shipped as the slice-3/4 invite chain; option 1 (passing `db=`) stays rejected with T3's reasoning intact.
+- **Test fixtures:** a second test account is stood up **via the invite path** — which now means the fixture exercises the real product mechanism end-to-end, rather than being a side-door construction that tells you nothing about a real member's record.
 
 ---
 
@@ -45,6 +41,8 @@ Entu auto-creates a `person` on OAuth sign-in **only when the sign-in carries `d
 **Check:** read the entity as an in-collective user (expect `phone`, no `idcode`) and as an authenticated user from another database (expect 403 or public-only). Both directions matter — a one-sided check cannot distinguish "correctly hidden" from "broken read".
 
 **Trap:** buckets are **write-time snapshots**. Changing a prop-def's `_sharing` does **not** retroactively update entities already written; they keep the buckets they were stored with until re-aggregated. Under [import is last](Decision-import-is-last) this never bites — set sharing at type-creation while no instances exist. If real data ever precedes a sharing change, re-aggregation becomes a required migration step, not an optional one.
+
+> **QUALIFIED 2026-08-08 — the "never bites" condition fired; the library round is the worked example.** The library domain's 586 instances predated any sharing ruling (v4E-era data), so the widen ran as exactly the migration the paragraph predicts — and its first pass (T6.2, mvox-app#56) was still insufficient, because the scope named the prop-defs and triggered re-aggregation but left every instance's **own** `_sharing` private. **The rule that came out of it (mvox-app#54, T6.2b/#57): a visibility scope is complete only when it names all THREE gates — prop-def tier ∧ type tier ∧ instance tier; the narrowest wins.** Before executing any widen over existing data, read the instance `tierHistogram` from the dry-run ledger: a histogram of `{private: N}` means the prop-def work changes nothing a member can read. End-state proof is a real non-omniscient reader seeing the ruled fields ([LIVE] 2026-08-08, Mihkel's member seat). (*PO:Gama*)
 
 ---
 

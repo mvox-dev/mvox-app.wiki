@@ -1,7 +1,7 @@
 # Entu & mvox glossary
 
-- **Status:** Active reference · 2026-08-06
-- **Built from:** the verified anchor `mvox_v4e_web docs/architecture/entu-rights-and-visibility-model.md` @`6a519b9`, plus facts confirmed live during slice 1
+- **Status:** Active reference · 2026-08-08 (slice-3/4 terms + three-gates rule folded in)
+- **Built from:** the verified anchor `mvox_v4e_web docs/architecture/entu-rights-and-visibility-model.md` @`6a519b9`, plus facts confirmed live during slices 1–6
 - **Maintainer:** PO Gama
 
 **Provenance discipline — inherited from the anchor and binding here.** Every claim about Entu mechanics is either **[SRC]** (traceable to `entu-api` source `file:line` through the anchor), **[LIVE]** (empirically confirmed against the running system, with what was observed), or **[CONV]** (an mvox-app convention we chose — true because we decided it, not because Entu enforces it). Anything unmarked is not established. Repo docs are summaries, never authority — that rule exists because three confident, published, wrong conclusions in a row all began with a repo doc that read as authoritative.
@@ -36,7 +36,7 @@ The per-database entries in a JWT. The `/auth` exchange enumerates every databas
 The target db comes from the **URL path**, not the token. Because the JWT secret is shared platform-wide (`auth.js:35-36`), a valid signature proves nothing about scope — the `accounts[db]` lookup is the whole boundary. A user authenticated against install X cannot read `domain` entities in install Y without a genuine person in Y. Note the honest corollary: **not** "one JWT = one collective" — one identity with real people in two dbs carries both and reads `domain` in both. That is not a bypass; each still required a real person.
 
 **`_owner` / rights-type properties** · [SRC] `entity.js:21-29`, `:115-121`, `index.delete.js:140`
-`_noaccess`, `_viewer`, `_expander`, `_editor`, `_owner`, `_sharing`, `_inheritrights`. Writing or deleting any of them requires the caller be in the entity's `_owner` list, or be a `systemUser` (service key), which bypasses the check. Consequence: an auto-provisioned person receives `_editor: self`, not `_owner`, so **a user cannot change their own person's `_sharing`** — that needs the service key.
+`_noaccess`, `_viewer`, `_expander`, `_editor`, `_owner`, `_sharing`, `_inheritrights`. Writing or deleting any of them requires the caller be in the entity's `_owner` list, or be a `systemUser` (service key), which bypasses the check. Consequence: an auto-provisioned person receives `_editor: self`, not `_owner`, so **a user cannot change their own person's `_sharing`** — that needs the service key. (Invite-provisioned persons land the same way by design: admin `_owner`, member `_editor` — slice 4.) Corollary from the cleanup round: entities Mihkel created through his own seat carry **his OAuth person** as `_owner`, so even the db-root service identity 403s on their rights writes — pre-check the ownership histogram before scoping a mutation; owner-acts-himself is the clean mechanism (mvox-app#45).
 
 **`_inheritrights`** · [SRC] anchor §6
 The parent→child rights cascade, and the **only** transitive-visibility mechanism in Entu. It is a structural relationship, not a rights reference.
@@ -61,6 +61,26 @@ One deployment serves all collectives; the database is resolved per user at runt
 
 **Contact subset** · [SRC] anchor §3 + [CONV]
 The person-visibility model: on one `person` type, prop-defs `name`/`email`/`phone` are `_sharing:domain` while `idcode`/`birthdate`/`notes` are `_sharing:private`, with the person entity itself `domain`. An in-collective reader receives the first set and never the second. Source-deterministic, not a convention layered on top.
+
+> **SUPERSEDED 2026-08-08 (slice 4 + the #44 narrowing).** The *mechanism* description stands, but the model no longer lives on `person`: the person is reduced to an **identity link carrying no name or email** (T3.5/#36), 18 person prop-defs were narrowed to `private` with the 132 persons re-aggregated (mvox-app#44), and member-visible facts live in the member-owned **profile entities** (see below) — visibility is now *placement* (which profile entity a value sits in), not per-field sharing on `person`. (*PO:Gama*)
+
+**Profile entities** · [CONV] + [LIVE, #29 gate]
+The slice-4 design of record: per member, up to **three** profile entities — `public` / `domain` / `private` — each member-owned, **lazy-created on first save**, through a sole create path whose type definition enforces `_inheritrights: false` (literal) + required explicit `_sharing` (#25; the §1b create-time-copy trap is thereby closed by construction). **Profiles are the sole name source.** Visibility = placement: a value moves tiers by create-before-delete, reads resolve narrower-wins. [LIVE] the #29 gate's admin seat saw exactly the domain child and never the private one, positive control present.
+
+**Completion gate** · [CONV]
+The #28 rule: a member without a readable name is redirected to the profile page and not shown as a member. Satisfied by a name at **domain OR public** tier — Mihkel's T5.5-walk ruling (#58) widened the original domain-only predicate (a public name is member-readable a fortiori).
+
+**Invite ticket** · [SRC] anchor `docs/architecture/invite-flow.md` + [LIVE, #29]
+Anonymous bearer JWT `{db, entityId}`: first-claim-wins, redeem-once, expiry enforced at redemption; minted from a fixed trigger constant (never the invitee's email, #34). [LIVE] lifetime 24h on the deploy vs 7d at the pinned source — deployed ≠ pinned. Narrative: [Invite flow](Reference-invite-flow).
+
+**Parent-expander gate** · [LIVE, #29 check 1]
+Who-may-invite, as enforced by Entu itself: creating a `person` under the database entity requires the caller in the parent's `_expander`/`_editor`/`_owner` list — a non-admin gets a 400. The register lives in Entu admin config, not app code.
+
+**Three-gates rule** · [CONV, hard-won] — see [Runbook §1](Runbook-entu-visibility)
+Member-readability of a field = prop-def tier ∧ type tier ∧ **instance** tier; narrowest wins (the `_sharing` mechanics above, named operationally). A visibility scope is complete only when it names all three — T6.2 executed flawlessly and changed nothing member-readable because the 586 instances' own `_sharing` stayed private (mvox-app#54/#57). Check the instance `tierHistogram` before any widen over existing data.
+
+**Touch-save** · [CONV]
+The re-aggregation trigger for existing data: re-writing an entity's current `_sharing` value forces `aggregateEntity` to rebuild its buckets under the current prop-def configuration. Converting the instance tier IS a `_sharing` write, so re-aggregation rides along free (T6.2b); a pure touch (same value) re-aggregates without changing tier (T6.2).
 
 **polyphony** · [CONV]
 The standing dev/test collective. Its data is **synthetic** and it never holds real data; real collectives are separate database clones, with polyphony as the template. Full statement: [polyphony — the dev/test collective](Decision-polyphony-dev-test-collective).

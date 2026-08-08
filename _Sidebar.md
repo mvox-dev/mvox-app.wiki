@@ -39,6 +39,10 @@
 19. [Per-user visibility opt-out — not buildable](Decision-per-user-visibility-optout-not-buildable)
 20. [Worktrees supersede single-tree](Decision-worktrees-supersede-single-tree)
 
+**Slice-3/4 outcome**
+
+22. [Slices 3 & 4 accepted — invite & profiles](Decision-slices-3-4-accepted-invite-and-profiles)
+
 **Slice-5 / process decisions**
 
 21. [User stories — wiki, before dev](Decision-user-stories-wiki-before-dev)
