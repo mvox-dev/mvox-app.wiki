@@ -39,6 +39,15 @@
 19. [Per-user visibility opt-out — not buildable](Decision-per-user-visibility-optout-not-buildable)
 20. [Worktrees supersede single-tree](Decision-worktrees-supersede-single-tree)
 
+**Slice-5 / process decisions**
+
+21. [User stories — wiki, before dev](Decision-user-stories-wiki-before-dev)
+
+**User stories**
+
+- [Invite chain](Stories-invite-chain)
+- [Nav 1.0](Stories-nav)
+
 **Reference & procedure**
 
 - [Entu & mvox glossary](Reference-entu-glossary)
