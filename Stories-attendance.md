@@ -4,7 +4,7 @@
 
 **Symmetric to RSVP by design** (Mihkel's ruling). Both are per-event per-member status records. The difference: who writes (member writes RSVP, conductor writes attendance) and when (before vs after the event). The member sees both side by side on the agenda. Aggregates follow the same sentinel-formula pattern (counts visible on the event, individual records private or domain-scoped).
 
-**Schema changes needed** — the current v4E schema defines `attendance` but lacks conductor identification. Two new prop-defs: `conductor` (person ref, multi-value) on `season` and `event`. The conductor seat is **data-driven** (a ref property names the conductor), **not rights-driven** (no `_owner`/`_editor` check like the librarian seat). RSVP→attendance comparison is 1.0 scope.
+**Schema changes needed** — the current v4E schema defines `attendance` but lacks conductor identification. Two new prop-defs: `conductor` (person ref, multi-value) on `season` and `event`. The conductor seat is **data-driven** (a ref property names the conductor), **not rights-driven** (no `_owner`/`_editor` check like the librarian seat). RSVP→attendance comparison is 1.0 scope. **RSVP `_sharing` widen from `private` to `domain`** is a prerequisite (Mihkel ruling 2026-08-10) — the conductor needs to read individual RSVPs, not just sentinel aggregates, to compare who said "going" vs who showed up.
 
 ---
 
@@ -22,7 +22,7 @@
 
 **5. I take attendance in seconds.** After a rehearsal (or during), I open the event on my phone and see the member roster with status options (present/absent/late). I check off who's here in a batch — same checkbox shape as the librarian's bulk lending. Server-confirmed, one batch.
 
-**6. I see the RSVP comparison at a glance.** While marking attendance, each member's RSVP answer is visible next to their attendance slot. "Alice said going" — I tap present. "Bob said not going" — he's indeed absent, or he showed up anyway. The comparison helps me mark faster and catches discrepancies.
+**6. I see the RSVP comparison at a glance.** While marking attendance, each member's RSVP answer is visible next to their attendance slot. "Alice said going" — I tap present. "Bob said not going" — he's indeed absent, or he showed up anyway. The comparison helps me mark faster and catches discrepancies. **Prerequisite: RSVP `_sharing` widened from `private` to `domain`** (Mihkel ruling 2026-08-10). The conductor reads individual RSVPs directly, not just the aggregate sentinel counts. This is a deliberate privacy change — all members see each other's RSVP answers (who said going/not going), not just their own. No prior read logic or sentinel formulas need adjustment (Mihkel's note: sentinels bypass rights anyway).
 
 **7. I see who's reliably present.** Per-member attendance rate for the season — the same data as story 2, but I see everyone's, not just my own. This is the conductor's planning surface: who can I count on for the concert?
 
@@ -81,6 +81,7 @@ This means three admin scenarios have clear, predictable results:
 3. **RSVP→attendance comparison is 1.0** — visible while marking attendance and on the member's agenda.
 4. **Conductor = multi-value ref property on season/event** — data-driven, not rights-driven. Conditional merge/override inheritance (documented above).
 5. **Attendance child of event, domain sharing** — conductor creates, all members read.
+6. **RSVP `_sharing` widen: private → domain** — the conductor needs individual RSVPs for story 6. Existing RSVP entities re-aggregated; `createRsvp` updated to send `_sharing: domain`. No formulas or read logic change (Mihkel: "no prior logic or formulas need adjustment"). This is a deliberate privacy change — members see each other's RSVP answers.
 
 ## Deliberately not in these stories
 
