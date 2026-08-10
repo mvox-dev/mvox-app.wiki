@@ -20,7 +20,7 @@
 
 **4. I am a conductor by name, not by rights.** **RULED (Mihkel, 2026-08-10): conductor = ref property on `season`, overridden by ref property on `event`.** The app reads the conductor ref(s) to determine who conducts. Multi-value: multiple conductors per season/event (Mihkel's ruling). Not a rights-based seat pattern — a data reference. Granting conductor-ness is an admin act (adding person refs to the property), not an Entu rights grant.
 
-**5. I take attendance in seconds.** After a rehearsal (or during), I open the event on my phone and see the member roster with status options (present/absent/late). I check off who's here in a batch — same checkbox shape as the librarian's bulk lending. Server-confirmed, one batch.
+**5. I take attendance in seconds.** After a rehearsal (or during), I open the event on my phone and see the member roster with status options (present/absent/late). **Each tap saves immediately — same instant-commit pattern as RSVP** (RULED, Mihkel 2026-08-10: "inline, instant effect, no confirm button"). No batch confirm step, no discard. Tap P on Alice → saved. Tap A on Bob → saved. The tally updates from actual saved data after each tap.
 
 **6. I see the RSVP comparison at a glance.** While marking attendance, each member's RSVP answer is visible next to their attendance slot. "Alice said going" — I tap present. "Bob said not going" — he's indeed absent, or he showed up anyway. The comparison helps me mark faster and catches discrepancies. **Prerequisite: RSVP `_sharing` widened from `private` to `domain`** (Mihkel ruling 2026-08-10). The conductor reads individual RSVPs directly, not just the aggregate sentinel counts. This is a deliberate privacy change — all members see each other's RSVP answers (who said going/not going), not just their own. No prior read logic or sentinel formulas need adjustment (Mihkel's note: sentinels bypass rights anyway).
 
@@ -82,6 +82,12 @@ This means three admin scenarios have clear, predictable results:
 4. **Conductor = multi-value ref property on season/event** — data-driven, not rights-driven. Conditional merge/override inheritance (documented above).
 5. **Attendance child of event, domain sharing** — conductor creates, all members read.
 6. **RSVP `_sharing` widen: private → domain** — the conductor needs individual RSVPs for story 6. Existing RSVP entities re-aggregated; `createRsvp` updated to send `_sharing: domain`. No formulas or read logic change (Mihkel: "no prior logic or formulas need adjustment"). This is a deliberate privacy change — members see each other's RSVP answers.
+
+**Additional UX rulings (2026-08-10, Mihkel):**
+
+7. **All past events shown** — no limit on recent events. "I don't get why we have to limit it at all." The season is the natural boundary.
+8. **Inline, instant effect, NO confirm button** — each P/A/L tap saves immediately to the server. Same pattern as RSVP (tap → immediate save). No batch confirm, no discard. Every tap is committed. The tally updates from actual saved data.
+9. **Season summary always visible** — not collapsed, not conditional on data existing.
 
 ## Deliberately not in these stories
 
