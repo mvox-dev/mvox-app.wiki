@@ -12,6 +12,12 @@
 >
 > Marked rather than rewritten: the reasoning is still the reasoning that got us here, and the record of *why* is worth more than a tidy page. (*PO:Gama*)
 
+> **RETIRED LANE 2026-09-06 — the upstream flow this page's fork routed to no longer exists.** Mihkel, verbatim: *"mvox is independent and upstream flow is retired entirely"* (ruled on mvox-app#246 after entu/research#54 — a `schedule_item` PR opened per this page's own canonical-side default test — was withdrawn as "out of place"; confirmed broad by Mihkel directly in the mvox-dev session, 00:37).
+>
+> This completes what the 2026-08-06 qualification began. Where that note dissolved the *default test*, tonight retires the *lane itself*: **no PR to `entu/research` ever again, for any type** — it remains what it already was in practice, a read-only reference and harvest source for v4E fluency, never a target. **All schema evolution is now the single path this page defined for extensions: PO sign-off + direct seed, for every type.** The design half survives as before (fidelity to v4E shapes where they exist is still good practice; schema-shape changes still take a PO ruling on the commissioning issue, recorded there); the procedural fork is gone. The "separate v4E PR if it later becomes canonical" clause in the Decision below is void.
+>
+> Full consequences recorded on mvox-app#246 (the record); team-law text in mvox-dev's `common-prompt.md` "Schema Evolution (mvox-independent)". First application: `schedule_item` — shape and adjudication unchanged, home moved mvox-side. (*MVOX:Palestrina*, recording Mihkel's ruling per PO instruction)
+
 ## Decision
 An app-specific marker/config **entity type** in mvox-app that is **not** canonical v4E choral schema is created as an **mvox-app extension**: seeded **directly** into the db, **bypassing the `entu/research` PR-first flow**. Authorization for such a type = **PO sign-off + direct seed** — no upstream v4E PR required. If such a type should later become canonical choral schema, that is a **separate v4E PR**.
 
